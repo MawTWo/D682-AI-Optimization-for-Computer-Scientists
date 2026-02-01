@@ -3,13 +3,15 @@ Task 2 - Decision Tree Optimization
 
 This code optimizes a Decision Tree Regression model using GridSearchCV
 and Cost Complexity pruning. It also applies regularization through maximum
-tree depth and minimum samples per leaf. The goal is to improve prediction 
+tree depth and minimum samples per leaf, and ensemble learning techniques for 
+performance comparison with the baseline model. The goal is to improve prediction 
 of health risk scores based on environmental and weather data.
 """
 
 import pandas as pd
 from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from sklearn.metrics import mean_squared_error, r2_score
 
 # Load the dataset
@@ -52,7 +54,7 @@ baseline_r2 = r2_score(y_test, baseline_predictions)
 
 # Baseline Model Evaluation Results
 
-print("Baseline Decision Tree Performance")
+print("\nBaseline Decision Tree Performance")
 print(f"Mean Squared Error (MSE): {baseline_mse:.3f}")
 print(f"R-squared (R²): {baseline_r2:.3f}")
 
@@ -157,8 +159,8 @@ for alpha in ccp_alphas:
 
 print("\nPruned Decision Tree Performance:")
 print(f"Best ccp_alpha: {best_alpha}")
-print(f"MSE: {best_pruned_mse:.3f}")
-print(f"R²: {best_pruned_r2:.3f}")
+print(f"Mean Squared Error (MSE): {best_pruned_mse:.3f}")
+print(f"R-squared (R²): {best_pruned_r2:.3f}")
 
 
 # REGULARIZATION METHODS
@@ -197,7 +199,82 @@ regularized_r2 = r2_score(y_test, regularized_predictions)
 
 print("\nRegularized Decision Tree Performance:")
 print(f"Mean Squared Error (MSE): {regularized_mse:.3f}")
-print(f"R²: {regularized_r2:.3f}")
+print(f"R-squared (R²): {regularized_r2:.3f}")
+
+
+# ENSEMBLE LEARNING TECHNIQUES
+
+# ENSEMBLE LEARNING TECHNIQUE 1:
+# Random Forest Regression
+
+# Initialize Random Forest Regression model
+
+random_forest_model = RandomForestRegressor(
+    n_estimators=100,
+    max_depth=6,
+    random_state=42
+)
+
+# Train the Random Forest Regression model
+
+random_forest_model.fit(X_train, y_train)
+
+# Make predictions
+
+random_forest_predictions = random_forest_model.predict(X_test)
+
+# Evaluate the Random Forest Regression model
+
+# Mean Squared Error
+
+random_forest_mse = mean_squared_error(y_test, random_forest_predictions)
+
+# R-squared Score
+
+random_forest_r2 = r2_score(y_test, random_forest_predictions)
+
+# Display Results
+
+print("\nRandom Forest Regression Performance:")
+print(f"Mean Squared Error (MSE): {random_forest_mse:.3f}")
+print(f"R-squared (R²): {random_forest_r2:.3f}")
+
+# ENSEMBLE LEARNING TECHNIQUE 2:
+# Gradient Boosting Regression
+
+# Initialize the Gradient Boosting Regression model
+
+gradient_boosting_model = GradientBoostingRegressor(
+    n_estimators=100,
+    max_depth=6,
+    min_samples_leaf=10,
+    learning_rate=0.1,
+    random_state=42
+)
+
+# Train the Gradient Boosting Regression model
+
+gradient_boosting_model.fit(X_train, y_train)
+
+# Make predictions
+
+gradient_boosting_predictions = gradient_boosting_model.predict(X_test)
+
+# Evaluate the Gradient Boosting Regression model
+
+# Mean Squared Error
+
+gradient_boosting_mse = mean_squared_error(y_test, gradient_boosting_predictions)
+
+# R-squared Score
+
+gradient_boosting_r2 = r2_score(y_test, gradient_boosting_predictions)
+
+# Display Results
+
+print("\nGradient Boosting Regression Performance:")
+print(f"Mean Squared Error (MSE): {gradient_boosting_mse:.3f}")
+print(f"R-squared (R²): {gradient_boosting_r2:.3f}")
 
 # Model Comparison
 
@@ -205,4 +282,6 @@ print("\nPerformance Comparison Summary:")
 print(f"Baseline -> MSE: {baseline_mse:.3f}, R²: {baseline_r2:.3f}")
 print(f"Optimized (GridSearch) -> MSE: {optimized_mse:.3f}, R²: {optimized_r2:.3f}")
 print(f"Pruned -> MSE: {best_pruned_mse:.3f}, R²: {best_pruned_r2:.3f}")
-print(f"Regularized -> MSE: {regularized_mse:.3f}, R²: {regularized_r2:.3f}\n")
+print(f"Regularized -> MSE: {regularized_mse:.3f}, R²: {regularized_r2:.3f}")
+print(f"Random Forest -> MSE: {random_forest_mse:.3f}, R²: {random_forest_r2:.3f}")
+print(f"Gradient Boosting -> MSE: {gradient_boosting_mse:.3f}, R²: {gradient_boosting_r2:.3f}\n")
