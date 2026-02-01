@@ -2,8 +2,9 @@
 Task 2 - Decision Tree Optimization
 
 This code optimizes a Decision Tree Regression model using GridSearchCV
-and Cost Complexity pruning to improve prediction of health risk scores based on 
-environmental and weather data.
+and Cost Complexity pruning. It also applies regularization through maximum
+tree depth and minimum samples per leaf. The goal is to improve prediction 
+of health risk scores based on environmental and weather data.
 """
 
 import pandas as pd
@@ -159,9 +160,49 @@ print(f"Best ccp_alpha: {best_alpha}")
 print(f"MSE: {best_pruned_mse:.3f}")
 print(f"R²: {best_pruned_r2:.3f}")
 
+
+# REGULARIZATION METHODS
+# Apply regularization to reduce overfitting
+# Regularized Decision Tree
+# Regularization methods applied:
+# 1. Limiting tree depth (Maximum tree depth)
+# 2. Limiting samples per leaf (Minimum samples per leaf)
+# Note: Regularization parameters match the best values identified by GridSearchCV
+
+regularized_model = DecisionTreeRegressor(
+    random_state=42,
+    max_depth=10,
+    min_samples_leaf=4
+)
+
+# Train the regularized model
+
+regularized_model.fit(X_train, y_train)
+
+# Make predictions
+
+regularized_predictions = regularized_model.predict(X_test)
+
+# Evaluate the regularized model
+
+# Mean Squared Error
+
+regularized_mse = mean_squared_error(y_test, regularized_predictions)
+
+# R-squared Score
+
+regularized_r2 = r2_score(y_test, regularized_predictions)
+
+# Display results
+
+print("\nRegularized Decision Tree Performance:")
+print(f"Mean Squared Error (MSE): {regularized_mse:.3f}")
+print(f"R²: {regularized_r2:.3f}")
+
 # Model Comparison
 
 print("\nPerformance Comparison Summary:")
 print(f"Baseline -> MSE: {baseline_mse:.3f}, R²: {baseline_r2:.3f}")
 print(f"Optimized (GridSearch) -> MSE: {optimized_mse:.3f}, R²: {optimized_r2:.3f}")
 print(f"Pruned -> MSE: {best_pruned_mse:.3f}, R²: {best_pruned_r2:.3f}")
+print(f"Regularized -> MSE: {regularized_mse:.3f}, R²: {regularized_r2:.3f}\n")
